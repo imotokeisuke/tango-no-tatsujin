@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#5b3df5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>タンゴの達人</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffd93d;--pink:#ff4f8b;--grape:#5b3df5;--mint:#2ee6a6;--ink:#1b1464}
+*{box-sizing:border-box;margin:0}
+body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:500;color:var(--ink);background:var(--sun);min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle,#fff6 22%,transparent 23%) 0 0/36px 36px;z-index:-1}
+#app{max-width:520px;margin:0 auto;padding:18px 0 70px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:56px;line-height:1.02;text-align:center;color:var(--grape);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--pink);margin:14px 0 18px;transform:rotate(-3deg)}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;margin:12px 0;box-shadow:5px 5px 0 var(--ink)}
+.card b{font-weight:800}
+label,.tiny{font-size:12px;font-weight:800;display:block;margin:6px 0 4px}
+input,select{font:inherit;font-weight:800;width:100%;padding:11px;border:3px solid var(--ink);border-radius:12px;font-size:18px;background:#fff;color:var(--ink)}
+button{font:inherit;font-weight:800;border:3px solid var(--ink);border-radius:14px;padding:11px 16px;background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer;margin-top:8px;width:100%}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button.sub{background:var(--grape)}button.ghost{background:#fff;color:var(--ink)}button:disabled{opacity:.4}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.code{font-family:"Dela Gothic One";font-size:54px;letter-spacing:6px;color:var(--pink);text-align:center}
+.err{color:#d11;font-weight:800;min-height:20px;margin-top:6px}
+.pl{display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;background:#f3efff;margin:5px 0;font-weight:800}
+.pl.off{opacity:.4}.pl .me{color:var(--pink)}
+.big{font-family:"Dela Gothic One";font-size:150px;text-align:center;color:var(--grape);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--pink);line-height:1.1;margin-top:8vh}
+.topic{background:var(--grape);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px;text-align:center;box-shadow:5px 5px 0 var(--ink);font-weight:800}
+.topic .k{font-family:"Dela Gothic One";font-size:44px;color:var(--sun)}.topic .n{font-family:"Dela Gothic One";font-size:44px;color:var(--mint)}.topic .add{color:var(--sun);font-size:15px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#tm{font-family:"Dela Gothic One";font-size:38px;min-width:64px;text-align:center}
+.bar{flex:1;height:18px;border:3px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--pink);width:100%}
+.chip{display:inline-block;border:3px solid var(--ink);border-radius:12px;padding:4px 10px;margin:3px;font-weight:800;background:#fff}
+.chip.me{background:var(--mint)}.chip b{font-family:"Dela Gothic One";margin-left:6px}
+.fb{min-height:24px;font-weight:800;margin-top:6px}.ok{color:#079669}.ng{color:#d11}
+.words span{display:inline-block;background:var(--sun);border:2px solid var(--ink);border-radius:9px;padding:2px 8px;margin:2px;font-weight:800}
+.rank{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#f3efff;margin:6px 0}
+.rank .no{font-family:"Dela Gothic One";font-size:30px;width:44px;text-align:center}.rank.first{background:var(--sun)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;z-index:90;max-width:90vw;text-align:center}
+#mute{position:fixed;right:10px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;padding:0;margin:0;z-index:95;border-radius:50%}
+#fcd{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:40;font-family:"Dela Gothic One";font-size:46vh;color:#ff4f8b;opacity:.32;-webkit-text-stroke:4px var(--ink)}
+#fcd span{animation:pulse 1s ease-out}@keyframes pulse{from{transform:scale(1.5);opacity:1}to{transform:scale(1);opacity:.6}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.fx{position:absolute;font-weight:800;line-height:1;white-space:nowrap;animation:fly var(--d) ease-in-out forwards}
+.fx.t{padding:4px 10px;border:3px solid var(--ink);border-radius:12px}.fx img{width:1em;height:1em;object-fit:cover}
+@keyframes fly{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:0}15%{opacity:1;transform:translate(calc(var(--x)*.15),calc(var(--y)*.15)) rotate(calc(var(--r)*.15)) scale(1)}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx{animation-duration:1.2s!important}}
+.words span.v{display:inline-flex;gap:6px;align-items:center}.words span.x{text-decoration:line-through;opacity:.45;background:#ddd}
+.words button.o{width:auto;margin:0;padding:0 7px;font-size:13px;border-width:2px;box-shadow:none;background:#fff;color:var(--ink)}.words button.o.on{background:var(--pink);color:#fff}
+.cds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cds button{width:auto;flex:1 1 45%;margin:0;font-size:14px;padding:9px 6px}.cds button.sel{background:var(--ink)}
+#app{transition:transform .4s}
+</style>
+</head>
+<body>
+<button id="mute" aria-label="音">🔊</button>
+<div id="app"></div><div id="fcd"></div><div id="fx"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+/* ===== 設定: FirebaseのWebアプリ設定を貼り付け（Realtime Database を有効化） ===== */
+const FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",databaseURL:"https://YOUR_PROJECT-default-rtdb.firebaseio.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+const KANA="あいうえおかきくけこさしすせそたちつてとなにはひふへほまみむもやゆよらりるれろわ";
+const MAXP=8, ADD_CAP=8, REVIEW=30, STALE=6*3600*1000; /* REVIEW=判定タイムの秒数 / STALE=古い部屋を消すまでの時間 */
+const CD={add:{n:'文字ふやし',e:'🃏',c:2,d:'次の答えの文字数が1〜4文字ランダムで増える'},freeze:{n:'こおり',e:'🧊',c:1,d:'4秒間、入力できなくなる'},flip:{n:'さかさま',e:'🙃',c:1,d:'6秒間、画面が逆さまになる'},kana:{n:'頭文字チェンジ',e:'🔀',c:1,d:'次の答えの頭文字がランダムに変わる'}};
+const SAFE="あかきくこさしすたちとなはひふまみもやらり";
+const cards0=()=>{const o={};for(const k in CD)o[k]=CD[k].c;return o};
+const IMGS=[]; /* お邪魔に混ぜたい画像URL(同じサイト内の画像推奨)をここに追加 */
+/* ============================================================== */
+firebase.initializeApp(FIREBASE_CONFIG);
+const db=firebase.database(),TS=firebase.database.ServerValue.TIMESTAMP;
+let offset=0;db.ref('.info/serverTimeOffset').on('value',s=>offset=s.val()||0);
+const now=()=>Date.now()+offset;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pid;
+let code=sessionStorage.tango_code||null,name=sessionStorage.tango_name||'',room=null,ref=null,view='',mine=[],lastPend='',pickCard='',lastFx='',lastFr=false,homeMsg='',lastN=-1,lastF=-1;
+
+/* ---------- 音 (WebAudioで生成。音源ファイル不要) ---------- */
+let ac,mg,mOn=true,mt=null,nt=0,st=0,tempo=118,musicOn=false;
+function audio(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.35;mg.connect(ac.destination)}if(ac.state!=='running')ac.resume()}catch(e){}}
+function tn(f,t,d,ty,v){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.02)}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.0005,t+.15);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.2)}
+function hat(t,v){const n=ac.sampleRate*.03,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=7000;s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+.03);s.connect(f);f.connect(g);g.connect(mg);s.start(t)}
+const SC=[523.25,587.33,659.25,783.99,880],RT=[130.8,110,87.3,98.0];
+const MEL=[[0,2,3,2,4,3,2,0],[2,3,4,3,2,1,0,1],[3,4,3,2,3,2,1,0],[4,3,2,3,4,4,3,2]];
+function sched(){if(!ac)return;while(nt<ac.currentTime+.25){const bar=Math.floor(st/8)%4,i=st%8,d=60/tempo/2;
+  tn(SC[MEL[bar][i]],nt,d*.9,'square',.06);if(i%2==0)tn(RT[bar],nt,d*1.8,'triangle',.25);if(i%4==0)kick(nt);hat(nt,i%2?.18:.08);nt+=d;st++}}
+function startMusic(){audio();if(!ac||musicOn)return;musicOn=true;tempo=118;st=0;nt=ac.currentTime+.05;mt=setInterval(sched,50)}
+function stopMusic(){musicOn=false;clearInterval(mt)}
+function sfx(k){if(!ac||!mOn)return;const t=ac.currentTime;
+  if(k==='ok'){tn(784,t,.1,'sine',.3);tn(1175,t+.08,.15,'sine',.3)}
+  else if(k==='ng'){tn(160,t,.18,'sawtooth',.2)}
+  else if(k==='card'){[523,659,784,1047].forEach((f,i)=>tn(f,t+i*.06,.12,'square',.15))}
+  else if(k==='hit'){tn(300,t,.12,'sawtooth',.25);tn(200,t+.1,.25,'sawtooth',.25)}
+  else if(k==='b1'){tn(660,t,.15,'sine',.35)}else if(k==='b2'){tn(1320,t,.3,'sine',.4)}
+  else if(k==='end'){[784,659,523,659,784,1047].forEach((f,i)=>tn(f,t+i*.12,.2,'square',.15))}}
+$('#mute').onclick=()=>{audio();mOn=!mOn;if(mg)mg.gain.value=mOn?.35:0;$('#mute').textContent=mOn?'🔊':'🔇'};
+document.addEventListener('pointerdown',audio);
+
+/* ---------- お邪魔エフェクト ---------- */
+const EM=['🐶','🍣','👻','🦄','🍩','🚀','🐙','💩','🎃','🐸','🌈','🦖','🍌','⭐','💥','🐔','🧀','🛸','🦆','🍙'];
+const CH=[...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわんアイウエオカキ漢字麺犬猫山川'];
+const ST=['？？','ぷぷっ','あれれ','まだー？','ブッブー','NG!','ざんねん','ヒント:ない','急げ急げ'];
+const COL=['#ff4f8b','#5b3df5','#2ee6a6','#ffd93d','#ff8a3d','#38bdf8'];
+const R=(a,b)=>a+Math.random()*(b-a);
+function spawn(){const fx=$('#fx');if(fx.childElementCount>150)return;const e=document.createElement('div'),r=Math.random();e.className='fx';
+  const sz=R(28,120);e.style.fontSize=sz+'px';
+  if(IMGS.length&&r>.85){e.innerHTML='<img src="'+esc(IMGS[Math.floor(Math.random()*IMGS.length)])+'" alt="">'}
+  else if(r<.5)e.textContent=EM[Math.floor(Math.random()*EM.length)];
+  else if(r<.8){e.textContent=CH[Math.floor(Math.random()*CH.length)];e.style.color=COL[Math.floor(Math.random()*COL.length)];e.style.webkitTextStroke='2px #1b1464';e.style.fontFamily='"Dela Gothic One"'}
+  else{e.className='fx t';e.textContent=ST[Math.floor(Math.random()*ST.length)];e.style.background=COL[Math.floor(Math.random()*COL.length)];e.style.fontSize=R(18,40)+'px'}
+  e.style.left=R(-5,90)+'vw';e.style.top=R(0,90)+'vh';e.style.setProperty('--x',R(-45,45)+'vw');e.style.setProperty('--y',R(-45,45)+'vh');e.style.setProperty('--r',R(-200,200)+'deg');
+  const d=R(1.4,3);e.style.setProperty('--d',d+'s');fx.appendChild(e);setTimeout(()=>e.remove(),d*1000+100)}
+const clearFx=()=>{$('#fx').innerHTML='';$('#fcd').innerHTML=''};
+
+/* ---------- 部屋 ---------- */
+const P=()=>Object.entries(room.players||{}).map(([id,p])=>({id,...p})).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0));
+const isHost=()=>room&&room.host===pid;
+const NP=()=>Object.keys(room.players||{}).length,TH=()=>Math.floor((NP()-1)/2)+1;
+const wl=p=>Object.entries(p.words||{}).map(([k,v])=>({k,w:v.w,o:Object.keys(v.o||{}).length,v:!!(v.o&&v.o[pid])}));
+const okw=x=>x.o<TH(),cnt=p=>wl(p).length,pts=p=>wl(p).filter(okw).length;
+const phase=()=>{if(!room)return'home';if(room.status==='lobby')return'lobby';const t=now();return t<room.startAt?'count':t<room.endAt?'play':t<room.endAt+1500?'timeup':t<room.endAt+1500+REVIEW*1000&&!room.reviewDone?'review':'result'};
+const getName=()=>{const n=$('#nm').value.trim();if(!n){$('#err').textContent='ニックネームを入れてね';return null}return n};
+const err=m=>{const e=$('#err');if(e)e.textContent=m};
+
+async function create(){const n=getName();if(!n)return;audio();let c;
+  for(let i=0;i<10;i++){c=String(Math.floor(1000+Math.random()*9000));if(!(await db.ref('rooms/'+c).once('value')).exists())break}
+  await db.ref('rooms/'+c).set({host:pid,status:'lobby',dur:60,kanaSel:'き',len:4,createdAt:TS});await join(c,n)}
+async function join(c,n){const r=(await db.ref('rooms/'+c).once('value')).val();if(!r){err('部屋が見つかりません');return false}
+  const ps=r.players||{};
+  if(!ps[pid]){if(r.status!=='lobby'){err('もうゲームが始まっています');return false}
+    if(Object.keys(ps).length>=MAXP){err('満員です（最大'+MAXP+'人）');return false}
+    if(Object.values(ps).some(p=>p.name===n)){err('その名前はもう使われています');return false}}
+  else n=ps[pid].name;
+  name=n;sessionStorage.tango_name=n;const p=db.ref('rooms/'+c+'/players/'+pid);
+  if(ps[pid])await p.update({online:true});else await p.set({name:n,cards:cards0(),online:true,joinedAt:TS});
+  p.onDisconnect().update({online:false});sub(c);return true}
+function sub(c){code=c;sessionStorage.tango_code=c;ref=db.ref('rooms/'+c);
+  ref.on('value',s=>{room=s.val();if(!room){leaveLocal('部屋が閉じられました');return}onRoom()});
+  db.ref('.info/connected').on('value',s=>{if(s.val()&&room&&room.players&&room.players[pid]){const p=ref.child('players/'+pid);p.onDisconnect().update({online:false});p.update({online:true})}})}
+async function leave(){if(room){const o=Object.keys(room.players||{}).filter(k=>k!==pid);
+  if(!o.length)await ref.remove();else{if(room.host===pid)await ref.child('host').set(o[0]);const p=ref.child('players/'+pid);await p.onDisconnect().cancel();await p.remove()}}
+  leaveLocal()}
+function leaveLocal(m){if(ref)ref.off();ref=null;room=null;code=null;delete sessionStorage.tango_code;stopMusic();clearFx();view='';homeMsg=m||'';tick()}
+async function start(){const k=room.kanaSel==='random'?KANA[Math.floor(Math.random()*KANA.length)]:room.kanaSel,t=now()+3000;
+  await ref.update({status:'playing',kana:k,startAt:t,endAt:t+room.dur*1000,reviewDone:null})}
+async function again(){const u={status:'lobby',reviewDone:null};P().forEach(p=>{u['players/'+p.id+'/cards']=cards0();u['players/'+p.id+'/fx']=null;u['players/'+p.id+'/words']=null;u['players/'+p.id+'/pending']=null});await ref.update(u)}
+
+/* ---------- 画面 ---------- */
+function build(ph){const a=$('#app');clearFx();
+  if(ph==='home'){a.innerHTML=`<div class="logo">タンゴの<br>達人</div><div class="card"><label>ニックネーム</label><input id="nm" maxlength="8" value="${esc(name)}"><button id="mk">部屋をつくる</button></div>
+  <div class="card"><label>部屋番号で入る</label><input id="cd" inputmode="numeric" maxlength="4" placeholder="4けたの番号"><button id="jn" class="sub">入室する</button><div class="err" id="err">${esc(homeMsg)}</div></div>`;
+    $('#mk').onclick=create;$('#jn').onclick=()=>{const n=getName();if(n){audio();join($('#cd').value.trim(),n)}}}
+  else if(ph==='lobby'){const ks=['random',...KANA].map(k=>`<option value="${k}">${k==='random'?'ランダム':'「'+k+'」'}</option>`).join('');
+    a.innerHTML=`<div class="card"><div class="tiny">部屋番号（友だちに教えてね）</div><div class="code">${code}</div></div>
+    <div class="card"><b>参加者</b><div id="pl"></div></div>
+    <div class="card" id="hs"><label>制限時間（秒）</label><input id="dur" type="number" min="10" max="600" step="10">
+    <div class="row"><div><label>はじまりの文字</label><select id="ks">${ks}</select></div><div><label>文字数</label><select id="ln">${[2,3,4,5,6].map(n=>`<option value="${n}">${n}文字</option>`).join('')}</select></div></div>
+    <button id="go">ゲームスタート！</button></div>
+    <div class="card" id="gs">ゲームマスターが始めるのを待っています…</div><button class="ghost" id="lv">退室する</button>`;
+    $('#dur').onchange=e=>ref.child('dur').set(Math.max(10,Math.min(600,+e.target.value||60)));
+    $('#ks').onchange=e=>ref.child('kanaSel').set(e.target.value);$('#ln').onchange=e=>ref.child('len').set(+e.target.value);
+    $('#go').onclick=()=>{audio();start()};$('#lv').onclick=leave}
+  else if(ph==='count'){mine=[];a.innerHTML=`<div class="topic" style="margin-top:24px">お題<div><span class="k">「${esc(room.kana)}」</span>から始まる<span class="n">${room.len}</span>文字</div></div><div class="big" id="cn"></div>`}
+  else if(ph==='play'){a.innerHTML=`<div class="top"><div id="tm"></div><div class="bar"><i id="bar"></i></div></div><div class="topic" id="tp"></div>
+    <div class="card"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="ひらがなで入力"><button id="sb">こたえる！</button><div class="fb" id="fb"></div></div>
+    <div class="card"><b>お邪魔カード</b><div class="cds" id="cds"></div><div id="pick"></div></div>
+    <div class="card" id="bd"></div><div class="card"><b>わたしの答え</b><div class="words" id="ml"></div></div>`;
+    $('#sb').onclick=submit;$('#ans').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)submit()};$('#ans').focus();updBoard();updMine()}
+  else if(ph==='timeup'){a.innerHTML=`<div class="big" style="font-size:80px;margin-top:20vh">TIME<br>UP!</div>`;stopMusic();sfx('end')}
+  else if(ph==='review'||ph==='result'){const rv=ph==='review',ps=P().sort((x,y)=>pts(y)-pts(x));let rk=0,pv=null;
+    a.innerHTML=(rv?`<div class="logo" style="font-size:34px">あやしい答えに<br>異議あり！</div><div class="card">ありえない言葉・ズルっぽい答えの 👎 を押そう。<b>他の人の過半数</b>が押すと無効！<div class="top" style="margin:8px 0 0"><div id="tm"></div><div class="bar"><i id="bar"></i></div></div></div>`:`<div class="logo" style="font-size:40px">けっか発表</div>`)+
+    ps.map((p,i)=>{const s=pts(p);if(s!==pv)rk=i+1;pv=s;
+      return `<div class="card"><div class="rank ${rk===1?'first':''}"><div class="no">${rk===1?'👑':rk}</div><div style="flex:1;font-weight:800">${esc(p.name)}</div><div style="font-family:'Dela Gothic One';font-size:28px">${s}</div></div><div class="words">${wl(p).map(x=>`<span class="v ${okw(x)?'':'x'}">${esc(x.w)}${rv&&p.id!==pid?`<button class="o ${x.v?'on':''}" data-p="${p.id}" data-k="${x.k}">👎${x.o||''}</button>`:(x.o?' 👎'+x.o:'')}</span>`).join('')}</div></div>`}).join('')+
+      (isHost()?(rv?'<button id="rd">判定を終了して結果へ</button>':'<button id="ag">もう一度あそぶ</button>'):(rv?'':'<div class="card">ゲームマスターの操作を待っています…</div>'))+'<button class="ghost" id="lv">退室する</button>';
+    document.querySelectorAll('.words .o').forEach(b=>b.onclick=()=>vote(b.dataset.p,b.dataset.k));
+    if($('#rd'))$('#rd').onclick=()=>ref.child('reviewDone').set(true);if($('#ag'))$('#ag').onclick=again;$('#lv').onclick=leave}}
+
+function updLobby(){const l=P();$('#pl').innerHTML=l.map(p=>`<div class="pl ${p.online===false?'off':''}"><span class="${p.id===pid?'me':''}">${esc(p.name)}${p.id===room.host?' 👑':''}</span><span>${p.id===pid?'あなた':''}</span></div>`).join('');
+  const h=isHost();$('#hs').style.display=h?'':'none';$('#gs').style.display=h?'none':'';
+  const set=(el,v)=>{if(document.activeElement!==el)el.value=v};set($('#dur'),room.dur);set($('#ks'),room.kanaSel);set($('#ln'),room.len)}
+function me(){return(room.players||{})[pid]||{}}
+function need(){const p=me().pending;return room.len+(p?p.add:0)}
+const kn=()=>(me().pending&&me().pending.kana)||room.kana;
+function updTopic(){const p=me().pending;$('#tp').innerHTML=`<span class="k">「${esc(kn())}」</span>から始まる<span class="n">${need()}</span>文字${p?`<div class="add">${esc(p.from)}にじゃまされた！${p.add?' +'+p.add+'文字':''}${p.kana?' 頭文字チェンジ':''}</div>`:''}`}
+function updBoard(){if(!$('#bd'))return;const l=P().sort((a,b)=>cnt(b)-cnt(a)),m=me(),o=l.filter(p=>p.id!==pid);
+  $('#bd').innerHTML=l.map(p=>`<span class="chip ${p.id===pid?'me':''}">${esc(p.name)}<b>${cnt(p)}</b>${p.pending?' 😱':''}</span>`).join('');
+  const cs=m.cards||{};
+  $('#cds').innerHTML=Object.keys(CD).map(k=>`<button class="${pickCard===k?'sel':'sub'}" data-c="${k}" ${cs[k]>0&&o.length?'':'disabled'}>${CD[k].e} ${CD[k].n} ×${cs[k]||0}</button>`).join('');
+  document.querySelectorAll('#cds [data-c]').forEach(b=>b.onclick=()=>{pickCard=pickCard===b.dataset.c?'':b.dataset.c;updBoard()});
+  $('#pick').innerHTML=pickCard&&cs[pickCard]>0?`<div class="tiny" style="margin-top:10px">${CD[pickCard].d}。だれに使う？</div>`+o.map(p=>`<button class="ghost" data-t="${p.id}">${esc(p.name)} をじゃまする</button>`).join(''):'';
+  document.querySelectorAll('#pick [data-t]').forEach(b=>b.onclick=()=>useCard(pickCard,b.dataset.t));updTopic()}
+function updMine(){$('#ml').innerHTML=mine.map(w=>`<span>${esc(w)}</span>`).join('')||'まだありません'}
+const fb=(m,ok)=>{const f=$('#fb');f.textContent=m;f.className='fb '+(ok?'ok':'ng')};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+/* ---------- ゲーム操作 ---------- */
+function submit(){if(phase()!=='play')return;const inp=$('#ans');
+  const w=inp.value.trim().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)),ch=[...w],n=need();
+  const ng=m=>{fb(m,false);sfx('ng')};
+  if(!w)return;if(!/^[ぁ-ゖー]+$/.test(w))return ng('ひらがなで入力してね');
+  if(ch.length!==n)return ng(`${n}文字で答えてね（いま${ch.length}文字）`);
+  if(ch[0]!==kn())return ng(`「${kn()}」から始めてね`);
+  if(new Set(ch).size===1)return ng('同じ文字だけはダメ！');
+  if(mine.includes(w))return ng('それはもう答えたよ');
+  mine.push(w);inp.value='';const pr=ref.child('players/'+pid);pr.child('words').push({w});
+  if(me().pending)pr.child('pending').remove();fb('OK! +1',true);sfx('ok');updMine();inp.focus()}
+async function useCard(k,tid){if(phase()!=='play'||!(me().cards&&me().cards[k]>0))return;
+  const r=await ref.child('players/'+pid+'/cards/'+k).transaction(v=>v>0?v-1:undefined);if(!r.committed)return;
+  const n=1+Math.floor(Math.random()*4),tp=ref.child('players/'+tid);
+  if(k==='add'||k==='kana')await tp.child('pending').transaction(c=>{c=c||{add:0,kana:'',from:name,n:0};
+    if(k==='add'){c.add=Math.min(ADD_CAP,c.add+n);c.n=n}else{const pool=[...SAFE].filter(x=>x!==room.kana);c.kana=pool[Math.floor(Math.random()*pool.length)]}c.from=name;c.t=k;return c});
+  else await tp.child('fx').set({type:k,until:now()+(k==='freeze'?4000:6000),from:name,k:Math.random()});
+  pickCard='';sfx('card');toast(`${room.players[tid].name} に ${CD[k].n}！${k==='add'?' +'+n+'文字':''}`);updBoard()}
+function vote(p,k){const w=room.players[p].words[k],on=w.o&&w.o[pid];ref.child(`players/${p}/words/${k}/o/${pid}`).set(on?null:true);sfx('b1')}
+async function cleanup(){try{const s=await db.ref('rooms').orderByChild('createdAt').endAt(Date.now()-STALE).limitToFirst(20).once('value');s.forEach(c=>{c.ref.remove().catch(()=>{})})}catch(e){}}
+function onRoom(){tick();if(view==='lobby')updLobby();else if(view==='play'){updBoard();
+    const p=JSON.stringify(me().pending||null);if(p!==lastPend){lastPend=p;const x=me().pending;if(x){toast(x.t==='kana'?`${x.from}に頭文字を変えられた！🔀`:`${x.from}に文字数 +${x.n} された！😱`);sfx('hit')}}
+    const f=me().fx;if(f&&f.k!==lastFx){lastFx=f.k;if(f.until>now()){toast(`${f.from}に「${CD[f.type].n}」された！`);sfx('hit')}}}
+  else if(view==='review'||view==='result')build(view)}
+
+/* ---------- 毎フレーム ---------- */
+function tick(){const ph=phase();if(ph!==view){view=ph;$('#app').style.transform='';build(ph);if(ph==='play'){startMusic();lastF=-1;lastFr=false}}
+  if(!room)return;const t=now();
+  if(ph==='count'){const n=Math.ceil((room.startAt-t)/1000);$('#cn').textContent=n;if(n!==lastN){lastN=n;sfx('b1')}}
+  if(ph==='review'){const rem=room.endAt+1500+REVIEW*1000-t;$('#tm').textContent=Math.max(0,Math.ceil(rem/1000));$('#bar').style.width=Math.max(0,rem/(REVIEW*1000)*100)+'%'}
+  if(ph==='play'){const total=room.dur*1000,rem=room.endAt-t,el=1-rem/total;
+    $('#tm').textContent=Math.ceil(rem/1000);$('#bar').style.width=(rem/total*100)+'%';
+    const f=me().fx,act=f&&f.until>t?f.type:'',fr=act==='freeze';$('#ans').disabled=fr;$('#sb').disabled=fr;
+    if(fr)fb('🧊 こおって入力できない！',false);else if(lastFr){$('#fb').textContent='';$('#ans').focus()}lastFr=fr;$('#app').style.transform=act==='flip'?'rotate(180deg)':'';
+    if(rem<=10000){const s=Math.ceil(rem/1000);if(s!==lastF){lastF=s;$('#fcd').innerHTML='<span>'+s+'</span>';sfx(s<=3?'b2':'b1');tempo=142}}
+    if(el>.5){const p=(el-.5)/.5,l=.1+p*p*7,n=Math.floor(l)+(Math.random()<l%1?1:0);for(let i=0;i<n;i++)spawn()}}
+  else if($('#fcd').innerHTML)$('#fcd').innerHTML=''}
+const auth=firebase.auth();
+auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).then(()=>auth.signInAnonymously()).then(u=>{pid=u.user.uid;go()}).catch(e=>{$('#app').textContent='認証エラー: '+e.message});
+function go(){setInterval(tick,100);tick();cleanup();if(code&&name)join(code,name).then(ok=>{if(!ok)leaveLocal('')})}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
