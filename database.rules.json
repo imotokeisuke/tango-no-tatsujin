@@ -1,0 +1,66 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "createdAt"
+      ],
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('host').val() === auth.uid) || (!newData.exists() && (data.child('host').val() === auth.uid || data.child('createdAt').val() < now - 21600000)))",
+        "host": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "status": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "dur": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "kanaSel": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "len": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "kana": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "startAt": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "endAt": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "reviewDone": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "players": {
+          "$uid": {
+            ".write": "auth != null && ((auth.uid === $uid && (data.exists() || root.child('rooms/'+$room+'/status').val() === 'lobby')) || root.child('rooms/'+$room+'/host').val() === auth.uid)",
+            "pending": {
+              ".write": "auth != null && root.child('rooms/'+$room+'/players/'+auth.uid).exists()"
+            },
+            "fx": {
+              ".write": "auth != null && root.child('rooms/'+$room+'/players/'+auth.uid).exists()"
+            },
+            "words": {
+              "$k": {
+                "w": {
+                  ".validate": "newData.isString() && newData.val().length <= 12"
+                },
+                "o": {
+                  "$v": {
+                    ".write": "auth != null && $v === auth.uid && root.child('rooms/'+$room+'/players/'+auth.uid).exists()"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

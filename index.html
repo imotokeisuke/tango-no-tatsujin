@@ -61,9 +61,9 @@ button.sub{background:var(--grape)}button.ghost{background:#fff;color:var(--ink)
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script>
-/* ===== 設定: FirebaseのWebアプリ設定を貼り付け（Realtime Database を有効化） ===== */
-const FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",databaseURL:"https://YOUR_PROJECT-default-rtdb.firebaseio.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+/* ===== Firebaseの接続情報は firebase-config.js に書きます ===== */
 const KANA="あいうえおかきくけこさしすせそたちつてとなにはひふへほまみむもやゆよらりるれろわ";
 const MAXP=8, ADD_CAP=8, REVIEW=30, STALE=6*3600*1000; /* REVIEW=判定タイムの秒数 / STALE=古い部屋を消すまでの時間 */
 const CD={add:{n:'文字ふやし',e:'🃏',c:2,d:'次の答えの文字数が1〜4文字ランダムで増える'},freeze:{n:'こおり',e:'🧊',c:1,d:'4秒間、入力できなくなる'},flip:{n:'さかさま',e:'🙃',c:1,d:'6秒間、画面が逆さまになる'},kana:{n:'頭文字チェンジ',e:'🔀',c:1,d:'次の答えの頭文字がランダムに変わる'}};
