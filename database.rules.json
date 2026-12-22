@@ -57,8 +57,20 @@
                   }
                 }
               }
+            },
+            "shield": {
+              ".write": "auth != null && root.child('rooms/'+$room+'/players/'+auth.uid).exists()"
             }
           }
+        },
+        "lenSel": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "cardOn": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
+        },
+        "mode": {
+          ".write": "auth != null && data.parent().child('host').val() === auth.uid"
         }
       }
     }
